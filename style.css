@@ -1439,3 +1439,10 @@ html,body,.paper{background:var(--riso-paper)}
  .bookmarks button:hover .nav-icon{stroke:var(--riso-ink)}
  .bookmarks button:not([aria-current=page]):hover span{text-decoration:none}
 }
+
+/* Checkout slip: even perimeter, matched rules and a consistent content rhythm. */
+.reading .checkout .reading-target{padding-block:20px}
+.reading .checkout .reading-label{padding-bottom:16px;margin-bottom:16px}
+.reading .checkout .ruler{margin-top:12px}
+.reading .checkout .reading-target .riso-catchup{margin-top:16px;padding-top:16px}
+.reading .checkout .reading-target .riso-catchup .reading-pace{margin:12px 0 0}
