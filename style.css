@@ -1384,7 +1384,7 @@ html,body,.paper{background:var(--riso-paper)}
     background:color-mix(in srgb,var(--accent) 88%,white);border-color:var(--accent);
   }
   #qForm .form-actions .secondary:not(:disabled):hover,#dialog .dialog-heading .close:hover{background:#f5f3f4}
-  .shelf-item button:hover,.question-meta .remove:hover,.text-btn:hover{
+  .question-meta .remove:hover,.text-btn:hover{
     background:#f5f3f4;border-radius:8px
   }
   .riso-note-link:hover,.question .spoiler-reveal:hover{background:#f8f6f7}
@@ -1446,3 +1446,15 @@ html,body,.paper{background:var(--riso-paper)}
 .reading .checkout .ruler{margin-top:12px}
 .reading .checkout .reading-target .riso-catchup{margin-top:16px;padding-top:16px}
 .reading .checkout .reading-target .riso-catchup .reading-pace{margin:12px 0 0}
+
+/* Shelf links have a quick, physical book turn on activation, not a hover panel. */
+.shelves .shelf-link{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;gap:4px;color:inherit;text-decoration:none;background:transparent;border-radius:0}
+.shelves .shelf-link:hover{background:transparent;text-decoration:none;color:inherit}
+.shelves .shelf-link:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+.shelves .shelf-book{position:relative;width:100%;max-width:153px;margin-bottom:13px;transform-style:preserve-3d;transform-origin:center center}
+.shelves .shelf-book .mini-cover{margin-bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.shelves .shelf-book-back{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:12px;text-align:center;border-radius:2px;background:#e7e0d5;color:var(--ink);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:4px 5px 8px #30202a24}
+.shelves .butter-shelf-back{background:#fdd011 url(butter-back.webp) no-repeat 50.7% 50% / 160% 104.17%;padding:0}
+.shelves .book-spinning{animation:shelf-book-turn 400ms cubic-bezier(.25,.65,.25,1) both}
+@keyframes shelf-book-turn{from{transform:perspective(700px) rotateY(0deg)}to{transform:perspective(700px) rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.shelves .book-spinning{animation:none}}

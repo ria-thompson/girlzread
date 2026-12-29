@@ -3,8 +3,8 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lock='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
 // Manager configuration: edit the book, dates, location and Partiful URL here.
-const defaultBook={id:'butter',title:'Butter',author:'Asako Yuzuki',cover:'butter-cover.webp',backCover:'butter-back.webp',pages:464,start:'2026-11-07',end:'2027-01-09',time:'3 pm',location:'',partiful:'https://partiful.com/e/krvDjG2SjBlxzbqUwlfQ?'};
-const past=[{id:'kin',title:'Kin',author:'Tayari Jones',coverUrl:'kin-cover.png'}];
+const defaultBook={id:'butter',title:'Butter',author:'Asako Yuzuki',cover:'butter-cover.webp',backCover:'butter-back.webp',goodreads:'https://www.goodreads.com/book/show/156007966-butter',pages:464,start:'2026-11-07',end:'2027-01-09',time:'3 pm',location:'',partiful:'https://partiful.com/e/krvDjG2SjBlxzbqUwlfQ?'};
+const past=[{id:'kin',title:'Kin',author:'Tayari Jones',coverUrl:'kin-cover.png',goodreads:'https://www.goodreads.com/book/show/241126800.Kin'}];
 let state={book:{...defaultBook},questions:[]};
 
 // Only the public API key belongs in the static site.
@@ -90,7 +90,16 @@ function discuss(){
  return '<section class="page discussion"><div class="riso-discussion-eyebrow">'+esc(state.book.title)+'</div><div class="page-header"><h1>Discussion</h1>'+(available&&n?'<button class="secondary" data-add>Add a note</button>':'')+'</div>'+discussionSwitch()+content+'</section>';
 }
 function mini(b){if(b.coverUrl)return '<div class="mini-cover external-cover"><strong>'+esc(b.title)+'</strong><small>'+esc(b.author)+'</small><img src="'+esc(b.coverUrl)+'" alt="Cover of '+esc(b.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></div>';return b.cover?'<div class="mini-cover cover-photo" aria-label="Cover of '+esc(b.title)+'"></div>':'<div class="mini-cover '+(b.cls||'')+'"><strong>'+esc(b.title)+'</strong><small>'+esc(b.author)+'</small></div>'}
-function shelf(){const b=state.book;return '<section class="page shelves"><div class="page-header"><h1>Shelf</h1></div><div class="shelf-section"><div class="shelf-heading"><h2>Currently reading</h2></div><div class="shelf-grid"><div class="shelf-item"><button data-open-reading>'+mini(b)+'<span class="shelf-name">'+esc(b.title)+'</span><span class="shelf-author">'+esc(b.author)+'</span></button></div></div></div>'+(past.length?'<div class="shelf-section"><div class="shelf-heading"><h2>Previously read</h2></div><div class="shelf-grid">'+past.map(b=>'<div class="shelf-item">'+mini(b)+'<span class="shelf-name">'+esc(b.title)+'</span><span class="shelf-author">'+esc(b.author)+'</span>'+(b.date?'<span class="date">'+esc(b.date)+'</span>':'')+'</div>').join('')+'</div></div>':'')+'</section>'}
+function goodreadsURL(b){
+ if(b.goodreads){try{const url=new URL(b.goodreads);if(url.protocol==='https:'&&(url.hostname==='goodreads.com'||url.hostname==='www.goodreads.com'))return url.href}catch{}}
+ return 'https://www.goodreads.com/search?q='+encodeURIComponent(b.title+' '+b.author);
+}
+function shelfCard(b){
+ const back=b.backCover?'<div class="shelf-book-back butter-shelf-back" aria-hidden="true"></div>':'<div class="shelf-book-back" aria-hidden="true"><span>'+esc(b.title)+'</span><small>'+esc(b.author)+'</small></div>';
+ return '<div class="shelf-item"><a class="shelf-link" data-book-link href="'+esc(goodreadsURL(b))+'" aria-label="'+esc(b.title)+' by '+esc(b.author)+' on Goodreads"><div class="shelf-book">'+mini(b)+back+'</div><span class="shelf-name">'+esc(b.title)+'</span><span class="shelf-author">'+esc(b.author)+'</span>'+(b.date?'<span class="date">'+esc(b.date)+'</span>':'')+'</a></div>';
+}
+function shelf(){const b=state.book;return '<section class="page shelves"><div class="page-header"><h1>Shelf</h1></div><div class="shelf-section"><div class="shelf-heading"><h2>Currently reading</h2></div><div class="shelf-grid">'+shelfCard(b)+'</div></div>'+(past.length?'<div class="shelf-section"><div class="shelf-heading"><h2>Previously read</h2></div><div class="shelf-grid">'+past.map(shelfCard).join('')+'</div></div>':'')+'</section>'}
+
 function animatePageEntry(){
  const page=$('#main .page');
  if(!page||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -137,6 +146,14 @@ function bindBook(){
  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);
  el.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(e.key==='Home')angle=0;else if(e.key==='End')angle=359;else angle+=e.key==='ArrowLeft'?-20:20;resumeAt=performance.now()+2000;paint(true)});
 }
+document.addEventListener('click',e=>{
+ const link=e.target.closest('[data-book-link]');
+ if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ e.preventDefault();
+ if(link.dataset.spinning)return;
+ link.dataset.spinning='true';link.querySelector('.shelf-book').classList.add('book-spinning');
+ setTimeout(()=>{link.querySelector('.shelf-book').classList.remove('book-spinning');delete link.dataset.spinning;location.assign(link.href)},420);
+});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('tickerPause'in d){const ribbon=b.closest('.event-ribbon'),paused=ribbon.classList.toggle('is-paused');b.setAttribute('aria-pressed',String(paused));b.setAttribute('aria-label',paused?'Resume scrolling announcement':'Pause scrolling announcement');b.innerHTML=paused?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l8 6-8 6z" fill="currentColor"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'}else if(d.tab){go(d.tab)}else if('openReading'in d)go('reading');else if('add'in d)add();else if('retry'in d)refreshNotes();else if('close'in d)closeDialog();else if('toggleMode'in d){mode=!mode;b.setAttribute('aria-checked',String(mode));const list=$('.question-list');if(list)list.innerHTML=state.questions.map(question).join('')}else if('reveal'in d){openDialog('Reveal this note?','<p class="muted">It may contain spoilers. Only continue if you’re ready to see them.</p><div class="form-actions" style="margin-top:20px"><button class="secondary" data-close>Keep hidden</button><button class="primary" data-confirm-reveal="'+esc(d.reveal)+'">Reveal note</button></div>')}else if('confirmReveal'in d){revealed.add(d.confirmReveal);closeDialog();render()}else if('delete'in d)openDialog('Remove note?','<p class="muted">Remove this note from the shared discussion?</p><div class="form-actions" style="margin-top:20px"><button class="secondary" data-close>Keep it</button><button class="primary" data-confirm-delete="'+esc(d.delete)+'">Remove</button></div>');else if('confirmDelete'in d){removeNote(d.confirmDelete,b)}});
 $('#dialog').addEventListener('click',e=>{if(e.target===$('#dialog'))closeDialog()});
 async function removeNote(id,button){
