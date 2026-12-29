@@ -1406,7 +1406,7 @@ html,body,.paper{background:var(--riso-paper)}
 .riso-notes-section .riso-note-link.riso-note-count{
   width:fit-content;max-width:100%;min-height:32px;align-items:center;justify-content:flex-start;
   margin:0;padding:4px 0;border:0;background:transparent;box-shadow:none;
-  font-family:var(--sans);font-size:var(--riso-medium);font-weight:400;color:#6e696d;letter-spacing:-.025em;line-height:1.25;
+  font-family:var(--sans);font-size:var(--riso-small);font-weight:400;color:#6e696d;letter-spacing:0;line-height:1.4;
   text-decoration:none;text-align:left;gap:7px;
 }
 .riso-note-link-label{text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -1431,13 +1431,6 @@ html,body,.paper{background:var(--riso-paper)}
 #qForm .note-visibility{margin-top:-10px}
 #dialog .dialog-heading .close .dialog-close-icon{width:22px;height:22px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 #dialog:has(#qForm) .dialog-heading .close{color:var(--muted)}
-.riso-notes-section .riso-note-copy{gap:0}
-.riso-notes-section .riso-note-link.riso-note-count{min-height:28px;padding:2px 0}
-@media(hover:none){
- .riso-notes-section .riso-note-link.riso-note-count{min-height:44px;align-items:flex-start;padding:3px 0}
- .riso-notes-section .riso-note-link.riso-note-count .riso-dot{margin-top:8px}
- .riso-notes-section .riso-note-link.riso-note-count .riso-note-arrow{margin-top:4px}
-}
 
 /* Minimal ink-only navigation states. */
 @media(hover:hover){
