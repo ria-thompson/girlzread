@@ -1396,4 +1396,28 @@ html,body,.paper{background:var(--riso-paper)}
 /* Reading eyebrow and compact edit action. */
 .reading .currently{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0}
 .reading .book-author{color:var(--riso-ink)}
-.riso-notes-section .riso-add-note .riso-add-pencil{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+
+/* Keep the text-only note actions tidy at narrow widths. */
+.discussion .page-header [data-add]{white-space:nowrap;padding-inline:12px}
+
+/* Only the note count is a link; hover adds a fine sliding arrow. */
+.riso-notes-section .riso-note-copy{flex:1;min-width:0;gap:3px;text-align:left}
+.riso-notes-section .riso-note-prompt{font-family:var(--sans);font-size:var(--riso-medium);font-weight:500;letter-spacing:-.025em}
+.riso-notes-section .riso-note-link.riso-note-count{
+  width:fit-content;max-width:100%;min-height:32px;align-items:center;justify-content:flex-start;
+  margin:0;padding:4px 0;border:0;background:transparent;box-shadow:none;
+  font-family:var(--sans);font-size:var(--riso-small);font-weight:400;color:#6e696d;letter-spacing:0;line-height:1.4;
+  text-decoration:none;text-align:left;gap:7px;
+}
+.riso-note-link-label{text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
+.riso-note-arrow{width:15px;height:15px;flex:0 0 15px;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-5px);transition:opacity .16s ease,transform .16s ease}
+.riso-notes-section .riso-note-link:focus-visible{background:transparent;outline:2px solid var(--accent);outline-offset:2px}
+.riso-notes-section .riso-note-link:focus-visible .riso-note-link-label{text-decoration:underline}
+.riso-notes-section .riso-note-link:focus-visible .riso-note-arrow{opacity:1;transform:translateX(0)}
+@media(hover:hover){
+ .riso-notes-section .riso-note-link.riso-note-count:hover{background:transparent;color:var(--riso-ink)}
+ .riso-notes-section .riso-note-link:hover .riso-note-link-label{text-decoration:underline}
+ .riso-notes-section .riso-note-link:hover .riso-note-arrow{opacity:1;transform:translateX(0)}
+}
+@media(hover:none){.riso-notes-section .riso-note-link.riso-note-count{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.riso-note-arrow{transition:none;transform:none}}
