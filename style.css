@@ -1455,6 +1455,6 @@ html,body,.paper{background:var(--riso-paper)}
 .shelves .shelf-book .mini-cover{margin-bottom:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .shelves .shelf-book-back{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:12px;text-align:center;border-radius:2px;background:#e7e0d5;color:var(--ink);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:4px 5px 8px #30202a24}
 .shelves .butter-shelf-back{background:#fdd011 url(butter-back.webp) no-repeat 50.7% 50% / 160% 104.17%;padding:0}
-.shelves .book-spinning{animation:shelf-book-turn 400ms cubic-bezier(.25,.65,.25,1) both}
+.shelves .book-spinning{animation:shelf-book-turn 16s linear both}
 @keyframes shelf-book-turn{from{transform:perspective(700px) rotateY(0deg)}to{transform:perspective(700px) rotateY(360deg)}}
 @media(prefers-reduced-motion:reduce){.shelves .book-spinning{animation:none}}
