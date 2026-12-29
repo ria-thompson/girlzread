@@ -1211,7 +1211,7 @@ html,body,.paper{background:var(--riso-paper)}
 }
 .bookmarks button{min-height:48px;gap:4px;padding:4px}
 .bookmarks button .nav-icon{width:19px;height:19px;stroke-width:1.65;fill:none}
-.bookmarks button[aria-current=page] span{font-weight:500;text-decoration:none;color:var(--riso-ink)}
+.bookmarks button[aria-current=page] span{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;color:var(--riso-ink)}
 .bookmarks button[aria-current=page] .nav-icon{stroke:var(--riso-ink);stroke-width:1.65;fill:none}
 
 /* Tight cast shadows like paper edges, shared across tactile surfaces. */
@@ -1309,7 +1309,7 @@ html,body,.paper{background:var(--riso-paper)}
 }
 
 /* Compact slip interior, with whitespace separating the note action. */
-.reading .checkout .reading-target .riso-catchup{margin-top:16px;padding-top:12px}
+.reading .checkout .reading-target .riso-catchup{margin-top:24px;padding-top:24px}
 .reading .riso-notes-section{margin-top:44px;margin-bottom:16px}
 
 /* Slightly quieter CTA, still centered and comfortably tappable. */
@@ -1384,7 +1384,7 @@ html,body,.paper{background:var(--riso-paper)}
     background:color-mix(in srgb,var(--accent) 88%,white);border-color:var(--accent);
   }
   #qForm .form-actions .secondary:not(:disabled):hover,#dialog .dialog-heading .close:hover{background:#f5f3f4}
-  .bookmarks button:hover,.shelf-item button:hover,.question-meta .remove:hover,.text-btn:hover{
+  .shelf-item button:hover,.question-meta .remove:hover,.text-btn:hover{
     background:#f5f3f4;border-radius:8px
   }
   .riso-note-link:hover,.question .spoiler-reveal:hover{background:#f8f6f7}
@@ -1437,4 +1437,12 @@ html,body,.paper{background:var(--riso-paper)}
  .riso-notes-section .riso-note-link.riso-note-count{min-height:44px;align-items:flex-start;padding:3px 0}
  .riso-notes-section .riso-note-link.riso-note-count .riso-dot{margin-top:8px}
  .riso-notes-section .riso-note-link.riso-note-count .riso-note-arrow{margin-top:4px}
+}
+
+/* Minimal ink-only navigation states. */
+@media(hover:hover){
+ .bookmarks button:hover{background:transparent;color:var(--riso-ink)}
+ .bookmarks button:hover span{color:var(--riso-ink)}
+ .bookmarks button:hover .nav-icon{stroke:var(--riso-ink)}
+ .bookmarks button:not([aria-current=page]):hover span{text-decoration:none}
 }
