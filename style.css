@@ -1339,3 +1339,7 @@ html,body,.paper{background:var(--riso-paper)}
  .ribbon-copy[aria-hidden=true]{display:none}
 }
 \n.form-error{color:#333;font-size:14px}\n
+
+.reading .currently {
+  color: var(--muted);
+}
