@@ -1406,7 +1406,7 @@ html,body,.paper{background:var(--riso-paper)}
 .riso-notes-section .riso-note-link.riso-note-count{
   width:fit-content;max-width:100%;min-height:32px;align-items:center;justify-content:flex-start;
   margin:0;padding:4px 0;border:0;background:transparent;box-shadow:none;
-  font-family:var(--sans);font-size:var(--riso-small);font-weight:400;color:#6e696d;letter-spacing:0;line-height:1.4;
+  font-family:var(--sans);font-size:var(--riso-medium);font-weight:400;color:#6e696d;letter-spacing:-.025em;line-height:1.25;
   text-decoration:none;text-align:left;gap:7px;
 }
 .riso-note-link-label{text-decoration:none;text-underline-offset:3px;text-decoration-thickness:1px}
