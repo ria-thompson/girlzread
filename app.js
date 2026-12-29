@@ -146,18 +146,6 @@ function bindBook(){
  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);
  el.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(e.key==='Home')angle=0;else if(e.key==='End')angle=359;else angle+=e.key==='ArrowLeft'?-20:20;resumeAt=performance.now()+2000;paint(true)});
 }
-// One full turn on entering a shelf link with a hover-capable pointer.
-document.addEventListener('pointerover',e=>{
- const link=e.target.closest('[data-book-link]');
- if(!link||e.pointerType==='touch'||!matchMedia('(any-hover: hover)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches||link.contains(e.relatedTarget))return;
- const cover=link.querySelector('.shelf-book');
- if(!cover||cover.classList.contains('book-spinning'))return;
- cover.classList.add('book-spinning');
- let timer;
- const finish=()=>{clearTimeout(timer);cover.removeEventListener('animationend',finish);cover.classList.remove('book-spinning')};
- cover.addEventListener('animationend',finish,{once:true});
- timer=setTimeout(finish,16100);
-});
 // Clicking the shelf link uses native Goodreads navigation without delay.
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('tickerPause'in d){const ribbon=b.closest('.event-ribbon'),paused=ribbon.classList.toggle('is-paused');b.setAttribute('aria-pressed',String(paused));b.setAttribute('aria-label',paused?'Resume scrolling announcement':'Pause scrolling announcement');b.innerHTML=paused?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l8 6-8 6z" fill="currentColor"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'}else if(d.tab){go(d.tab)}else if('openReading'in d)go('reading');else if('add'in d)add();else if('retry'in d)refreshNotes();else if('close'in d)closeDialog();else if('toggleMode'in d){mode=!mode;b.setAttribute('aria-checked',String(mode));const list=$('.question-list');if(list)list.innerHTML=state.questions.map(question).join('')}else if('reveal'in d){openDialog('Reveal this note?','<p class="muted">It may contain spoilers. Only continue if you’re ready to see them.</p><div class="form-actions" style="margin-top:20px"><button class="secondary" data-close>Keep hidden</button><button class="primary" data-confirm-reveal="'+esc(d.reveal)+'">Reveal note</button></div>')}else if('confirmReveal'in d){revealed.add(d.confirmReveal);closeDialog();render()}else if('delete'in d)openDialog('Remove note?','<p class="muted">Remove this note from the shared discussion?</p><div class="form-actions" style="margin-top:20px"><button class="secondary" data-close>Keep it</button><button class="primary" data-confirm-delete="'+esc(d.delete)+'">Remove</button></div>');else if('confirmDelete'in d){removeNote(d.confirmDelete,b)}});
 $('#dialog').addEventListener('click',e=>{if(e.target===$('#dialog'))closeDialog()});
