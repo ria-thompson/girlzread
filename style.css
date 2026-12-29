@@ -1392,3 +1392,8 @@ html,body,.paper{background:var(--riso-paper)}
   .spoiler-check:hover input[type=checkbox]:not(:checked){border-color:var(--riso-ink)}
 }
 @media(prefers-reduced-motion:reduce){#qForm .field input,#qForm .field textarea{transition:none}}
+
+/* Reading eyebrow and compact edit action. */
+.reading .currently{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0}
+.reading .book-author{color:var(--riso-ink)}
+.riso-notes-section .riso-add-note .riso-add-pencil{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
