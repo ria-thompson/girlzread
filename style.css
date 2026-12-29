@@ -1447,7 +1447,7 @@ html,body,.paper{background:var(--riso-paper)}
 .reading .checkout .reading-target .riso-catchup{margin-top:16px;padding-top:16px}
 .reading .checkout .reading-target .riso-catchup .reading-pace{margin:12px 0 0}
 
-/* Shelf links have a quick, physical book turn on activation, not a hover panel. */
+/* Shelf links turn once on pointer entry, with no hover panel or click delay. */
 .shelves .shelf-link{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;gap:4px;color:inherit;text-decoration:none;background:transparent;border-radius:0}
 .shelves .shelf-link:hover{background:transparent;text-decoration:none;color:inherit}
 .shelves .shelf-link:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
