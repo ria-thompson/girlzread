@@ -81,7 +81,7 @@ function discussionSwitch(){
  return '<div class="discussion-paper"><div class="discussion-switch-row"><div><span class="switch-label">Discussion mode</span><p class="switch-help" id="discussion-mode-help">Turn on to view all questions and comments for our book club discussion. They may contain spoilers.</p></div><button type="button" class="mode-switch" role="switch" aria-label="Discussion mode" aria-describedby="discussion-mode-help" aria-checked="'+mode+'" data-toggle-mode '+(notesStatus==='ready'?'':'disabled')+'><span class="switch-track"><span class="switch-thumb"></span></span></button></div></div>';
 }
 function emptyNotes(){
- return '<div class="notes-empty"><p class="empty-title">Have a thought, question or comment?</p><p class="empty-hint">Save it here to bring up at book club.</p><button class="primary wide" data-add>Add a note</button></div>';
+ return '<div class="notes-empty notes-empty-invitation"><div class="empty-postit" aria-hidden="true"><span></span><span></span><span></span></div><div class="empty-copy"><p class="empty-title">Have a thought, question or comment?</p><p class="empty-hint">Save it here to bring up at book club.</p></div><button class="primary wide" data-add>Add a note</button></div>';
 }
 function discuss(){
  const n=state.questions.length;
