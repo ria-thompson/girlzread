@@ -94,11 +94,11 @@ function goodreadsURL(b){
  if(b.goodreads){try{const url=new URL(b.goodreads);if(url.protocol==='https:'&&(url.hostname==='goodreads.com'||url.hostname==='www.goodreads.com'))return url.href}catch{}}
  return 'https://www.goodreads.com/search?q='+encodeURIComponent(b.title+' '+b.author);
 }
-function shelfCard(b){
+function shelfCard(b,current=false){
  const back=b.backCover?'<div class="shelf-book-back butter-shelf-back" aria-hidden="true"></div>':'<div class="shelf-book-back" aria-hidden="true"><span>'+esc(b.title)+'</span><small>'+esc(b.author)+'</small></div>';
- return '<div class="shelf-item"><a class="shelf-link" data-book-link href="'+esc(goodreadsURL(b))+'" aria-label="'+esc(b.title)+' by '+esc(b.author)+' on Goodreads"><div class="shelf-book">'+mini(b)+back+'</div><span class="shelf-name">'+esc(b.title)+'</span><span class="shelf-author">'+esc(b.author)+'</span>'+(b.date?'<span class="date">'+esc(b.date)+'</span>':'')+'</a></div>';
+ return '<div class="shelf-item"><a class="shelf-link" data-book-link href="'+esc(goodreadsURL(b))+'" aria-label="'+esc(b.title)+' by '+esc(b.author)+(current?', currently reading':'')+' on Goodreads"><div class="shelf-book">'+mini(b)+back+'</div><span class="shelf-name">'+esc(b.title)+'</span><span class="shelf-author">'+esc(b.author)+'</span>'+(current?'<span class="shelf-current-badge">Currently reading</span>':b.date?'<span class="date">'+esc(b.date)+'</span>':'')+'</a></div>';
 }
-function shelf(){const b=state.book;return '<section class="page shelves"><div class="page-header"><h1>Shelf</h1></div><div class="shelf-section"><div class="shelf-heading"><h2>Currently reading</h2></div><div class="shelf-grid">'+shelfCard(b)+'</div></div>'+(past.length?'<div class="shelf-section"><div class="shelf-heading"><h2>Previously read</h2></div><div class="shelf-grid">'+past.map(shelfCard).join('')+'</div></div>':'')+'</section>'}
+function shelf(){return '<section class="page shelves"><div class="page-header"><h1>Shelf</h1></div><div class="shelf-section"><div class="shelf-grid">'+shelfCard(state.book,true)+past.filter(b=>b.id!==state.book.id).map(b=>shelfCard(b)).join('')+'</div></div></section>'}
 
 function animatePageEntry(){
  const page=$('#main .page');
