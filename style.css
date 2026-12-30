@@ -1501,3 +1501,26 @@ html,body,.page,dialog{font-family:var(--font-editorial)}
 .discussion .notes-empty-invitation .empty-copy{display:grid;gap:3px;text-align:center}
 .discussion .notes-empty-invitation .empty-copy p{margin:0;line-height:1.45}
 .discussion .notes-empty-invitation .primary{margin-top:0}
+
+/* Shared elevation: one neutral ink shadow for paper and raised actions. */
+:root{
+ --paper-lift:1px 2px 3px #17161724;
+ --paper-pressed:0 1px 1px #1716171f;
+ --thumb-lift:0 1px 2px #17161724;
+ --book-lift:2px 4px 7px #17161724;
+ --dialog-lift:0 6px 18px #17161724;
+}
+.riso-tag-shadow{filter:none}
+.reading .checkout .reading-target,.discussion-paper,.discussion .empty-postit{box-shadow:var(--paper-lift)}
+.primary,.secondary,.discussion .primary,.discussion .secondary,
+.form-actions .primary,.form-actions .secondary,.riso-notes-section .riso-add-note,
+#qForm .form-actions .secondary{box-shadow:var(--paper-lift)}
+#qForm .form-actions .primary{box-shadow:var(--paper-lift),inset 0 -2px 0 color-mix(in srgb,var(--accent) 75%,var(--riso-ink))}
+.primary:not(:disabled):active,.secondary:not(:disabled):active,
+.discussion .primary:not(:disabled):active,.discussion .secondary:not(:disabled):active,
+.form-actions .primary:not(:disabled):active,.form-actions .secondary:not(:disabled):active,
+.riso-notes-section .riso-add-note:active,#qForm .form-actions .primary:not(:disabled):active,
+#qForm .form-actions .secondary:not(:disabled):active{box-shadow:var(--paper-pressed)}
+.discussion-paper .switch-thumb,.discussion-paper .mode-switch[aria-checked=false] .switch-thumb{box-shadow:var(--thumb-lift)}
+.shelves .shelf-book .mini-cover,.shelves .shelf-book-back{box-shadow:var(--book-lift)}
+dialog{box-shadow:var(--dialog-lift)}
