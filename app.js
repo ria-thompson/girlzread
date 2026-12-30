@@ -96,7 +96,7 @@ function goodreadsURL(b){
 }
 function shelfCard(b,current=false){
  const back=b.backCover?'<div class="shelf-book-back butter-shelf-back" aria-hidden="true"></div>':'<div class="shelf-book-back" aria-hidden="true"><span>'+esc(b.title)+'</span><small>'+esc(b.author)+'</small></div>';
- return '<div class="shelf-item"><a class="shelf-link" data-book-link href="'+esc(goodreadsURL(b))+'" aria-label="'+esc(b.title)+' by '+esc(b.author)+(current?', currently reading':'')+' on Goodreads"><div class="shelf-book">'+mini(b)+back+'</div><span class="shelf-name">'+esc(b.title)+'</span><span class="shelf-author">'+esc(b.author)+'</span>'+(current?'<span class="shelf-current-badge">Currently reading</span>':b.date?'<span class="date">'+esc(b.date)+'</span>':'')+'</a></div>';
+ return '<div class="shelf-item"><a class="shelf-link" data-book-link href="'+esc(goodreadsURL(b))+'" aria-label="'+esc(b.title)+' by '+esc(b.author)+(current?', currently reading':'')+' on Goodreads"><div class="shelf-book">'+mini(b)+back+'</div><div class="shelf-title-row"><span class="shelf-name">'+esc(b.title)+'</span>'+(current?'<span class="shelf-current-badge">Currently</span>':'')+'</div><span class="shelf-author">'+esc(b.author)+'</span>'+(!current&&b.date?'<span class="date">'+esc(b.date)+'</span>':'')+'</a></div>';
 }
 function shelf(){return '<section class="page shelves"><div class="page-header"><h1>Shelf</h1></div><div class="shelf-section"><div class="shelf-grid">'+shelfCard(state.book,true)+past.filter(b=>b.id!==state.book.id).map(b=>shelfCard(b)).join('')+'</div></div></section>'}
 
