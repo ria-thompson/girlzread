@@ -30,7 +30,11 @@ async function refreshNotes(){
  catch(e){if(rev!==notesRevision)return;if(notesStatus!=='ready'){notesStatus='error';if(tab!=='shelves')render()}}
  finally{refreshing=false}
 }
-let tab='reading',mode=false;
+// Shareable hash routes work on GitHub Pages without server-side rewrites.
+const tabRoutes={reading:'#read',discuss:'#discussion',shelves:'#shelf'};
+function tabFromURL(){return Object.keys(tabRoutes).find(key=>tabRoutes[key]===window.location.hash.toLowerCase())||'reading'}
+let tab=tabFromURL(),mode=false;
+if(window.location.hash!==tabRoutes[tab])history.replaceState(null,'',tabRoutes[tab]);
 const revealed=new Set();
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let frame=0,angle=-22;
@@ -113,7 +117,19 @@ function animatePageEntry(){
  });
 }
 function render(animate=false){if(frame)cancelAnimationFrame(frame);frame=0;document.querySelectorAll('[data-tab]').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(!$('#ribbon').innerHTML)$('#ribbon').innerHTML=eventRibbon(state.book);$('#main').innerHTML=({reading,discuss,shelves:shelf}[tab])();if(tab==='reading')bindBook();if(animate)animatePageEntry()}
-function go(next){if(next===tab)return;tab=next;mode=false;render(true);window.scrollTo(0,0)}
+function showTab(next){
+ if(next===tab)return;
+ if($('#dialog').open)closeDialog();
+ tab=next;mode=false;render(true);window.scrollTo(0,0);
+}
+function go(next){
+ if(!Object.prototype.hasOwnProperty.call(tabRoutes,next))return;
+ if(window.location.hash!==tabRoutes[next])history.pushState(null,'',tabRoutes[next]);
+ showTab(next);
+}
+function syncTabFromURL(){showTab(tabFromURL())}
+window.addEventListener('popstate',syncTabFromURL);
+window.addEventListener('hashchange',syncTabFromURL);
 function openDialog(title,body){$('#dialogBody').innerHTML='<div class="dialog-heading"><h2>'+title+'</h2><button class="close" data-close aria-label="Close"><svg class="dialog-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+body;$('#dialog').showModal()}
 function closeDialog(){if($('#dialog').open)$('#dialog').close()}
 function add(){
