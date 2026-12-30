@@ -1098,10 +1098,9 @@ html,body,.paper{background:var(--riso-paper)}
 }
 .cursor-star{background:#ffe34c;filter:drop-shadow(0 1px 1px #90550055)}
 
-/* Soft printed-paper texture and underline emphasis. */
+/* Solid pink progress slip and underline emphasis. */
 .reading .checkout .reading-target{
-  background-color:var(--riso-tag);background-image:url(riso-tag-grain.png);
-  background-size:180px 180px;background-repeat:repeat;
+  background:var(--riso-tag);
 }
 .reading .checkout .reading-pace strong{
   background:none;color:inherit;padding:0;
@@ -1494,7 +1493,7 @@ html,body,.page,dialog{font-family:var(--font-editorial)}
 
 /* A tiny paper note, with a closely grouped invitation on the white surface. */
 .discussion .notes-empty-invitation{gap:16px;padding-inline:0}
-.discussion .empty-postit{width:64px;height:64px;margin-bottom:8px;flex:none;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;padding:19px 13px 0;background:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 10%,transparent),transparent 18%),var(--riso-tag) url(riso-tag-grain.png) repeat;background-size:auto,180px 180px;transform:rotate(-8deg);box-shadow:1px 3px 5px #17161724,2px 5px 9px #1716170e}
+.discussion .empty-postit{width:64px;height:64px;margin-bottom:8px;flex:none;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;padding:19px 13px 0;background:var(--riso-tag);transform:rotate(-8deg);box-shadow:1px 3px 5px #17161724,2px 5px 9px #1716170e}
 .discussion .empty-postit span{display:block;height:1.5px;border-radius:1px;background:color-mix(in srgb,var(--accent) 48%,transparent);width:100%}
 .discussion .empty-postit span:nth-child(2){width:86%}
 .discussion .empty-postit span:nth-child(3){width:48%}
@@ -1524,3 +1523,78 @@ html,body,.page,dialog{font-family:var(--font-editorial)}
 .discussion-paper .switch-thumb,.discussion-paper .mode-switch[aria-checked=false] .switch-thumb{box-shadow:var(--thumb-lift)}
 .shelves .shelf-book .mini-cover,.shelves .shelf-book-back{box-shadow:var(--book-lift)}
 dialog{box-shadow:var(--dialog-lift)}
+
+
+/* 4px layout rhythm. Keep borders, type metrics, book proportions, paper
+   rotation and optical shadows independent of the spacing grid. */
+.paper{padding-inline:24px}
+.reading .currently{margin-bottom:8px}
+.reading .scene{height:288px}
+.reading .book-control{width:232px}
+.reading .checkout .reading-target{padding:20px;background:var(--riso-tag)}
+.reading .riso-notes-section{margin-top:40px;gap:12px}
+.riso-notes-section .riso-note-copy{gap:4px}
+.riso-notes-section .riso-note-prompt{line-height:24px}
+.riso-notes-section .riso-note-link.riso-note-count{
+  align-items:flex-start;gap:8px;padding:4px 0;line-height:24px;
+}
+.riso-notes-section .riso-note-count .riso-dot{width:8px;height:8px;margin-top:8px}
+.riso-note-arrow{width:16px;height:16px;flex-basis:16px;margin-top:4px}
+.riso-notes-section .riso-add-note{min-height:44px;padding:8px 12px;gap:8px}
+@media(hover:none){
+  /* Keep the 44px hit area, with the text at the top rather than centered
+     within the taller target, so it stays close to the invitation. */
+  .riso-notes-section .riso-note-link.riso-note-count{min-height:44px}
+  .riso-note-arrow{display:none}
+}
+@media(min-width:620px){
+  .paper{padding-inline:40px}
+  .reading .scene{height:312px;margin-bottom:48px}
+  .reading .book-control{width:256px}
+}
+@media(max-width:350px){
+  .paper{padding-inline:16px}
+  .reading .checkout .reading-target{padding-inline:16px}
+  .riso-notes-section .riso-add-note{padding-inline:8px}
+}
+
+/* Discussion and shelf share the same spacing rhythm. The actual Post-it
+   is a flat pink surface, not the textured stock used behind the switch. */
+.page:not(.reading){padding-top:32px}
+.page-header{gap:12px}
+.discussion-paper{padding:4px 8px 8px 4px}
+.discussion-paper .discussion-switch-row{padding:16px;gap:16px}
+.discussion-paper .mode-switch{min-width:56px}
+.switch-help{margin-top:4px}
+.discussion .notes-empty{min-height:192px;padding-bottom:12px}
+.discussion .empty-postit{gap:8px;padding:20px 12px 0;background:var(--riso-tag)}
+.discussion .notes-empty-invitation .empty-copy{gap:4px}
+.question-meta{gap:8px;margin-bottom:12px}
+.question-meta .remove{padding:12px}
+.question-meta .remove svg{width:20px;height:20px}
+.question .spoiler-reveal{margin-left:40px;width:calc(100% - 40px)}
+.question .question-text{margin-left:40px}
+.shelves .page-header{margin-bottom:32px}
+.shelves .shelf-book{margin-bottom:12px}
+
+/* Persistent rails and the note composer. */
+.bookmarks{padding:4px 12px max(8px,env(safe-area-inset-bottom,0px))}
+.bookmarks button .nav-icon{width:20px;height:20px}
+#ribbon .ribbon-copy:first-child,#ribbon .ribbon-copy:nth-child(2){padding-left:16px}
+@media(prefers-reduced-motion:reduce){
+  #ribbon .ribbon-copy{padding:8px 16px}
+}
+dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
+#dialog:has(#qForm){padding:24px}
+#qForm{gap:24px}
+#qForm .field{gap:8px}
+#qForm .field input,#qForm .field textarea{padding:12px;min-height:48px}
+#qForm .field textarea{min-height:116px}
+#qForm .spoiler-check input[type=checkbox]{width:20px;height:20px;flex-basis:20px}
+#qForm .form-actions{margin-top:8px}
+#qForm .form-actions button{min-height:48px;padding:12px}
+#qForm .note-visibility{margin-top:-12px}
+#dialog .dialog-heading .close .dialog-close-icon{width:24px;height:24px}
+@media(max-width:350px){
+  dialog,#dialog:has(#qForm){padding:20px}
+}
