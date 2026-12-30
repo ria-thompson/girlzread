@@ -1494,7 +1494,7 @@ html,body,.page,dialog{font-family:var(--font-editorial)}
 
 /* A tiny paper note, with a closely grouped invitation on the white surface. */
 .discussion .notes-empty-invitation{gap:16px;padding-inline:0}
-.discussion .empty-postit{width:64px;height:64px;flex:none;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;padding:19px 13px 0;background:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 10%,transparent),transparent 18%),var(--riso-tag) url(riso-tag-grain.png) repeat;background-size:auto,180px 180px;transform:rotate(-8deg);box-shadow:1px 3px 5px #17161724,2px 5px 9px #1716170e}
+.discussion .empty-postit{width:64px;height:64px;margin-bottom:6px;flex:none;box-sizing:border-box;display:flex;flex-direction:column;gap:7px;padding:19px 13px 0;background:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 10%,transparent),transparent 18%),var(--riso-tag) url(riso-tag-grain.png) repeat;background-size:auto,180px 180px;transform:rotate(-8deg);box-shadow:1px 3px 5px #17161724,2px 5px 9px #1716170e}
 .discussion .empty-postit span{display:block;height:1.5px;border-radius:1px;background:color-mix(in srgb,var(--accent) 48%,transparent);width:100%}
 .discussion .empty-postit span:nth-child(2){width:86%}
 .discussion .empty-postit span:nth-child(3){width:48%}
