@@ -91,7 +91,7 @@ function discuss(){
  const n=state.questions.length;
  const available=notesStatus==='ready';
  const content=available?(n?'<div class="question-list">'+state.questions.map(question).join('')+'</div>':emptyNotes()):'<div class="notes-empty"><p class="empty-title">'+(notesStatus==='loading'?'Loading discussion notes…':'Couldn’t load notes.')+'</p>'+(notesStatus==='loading'?'':'<button class="primary wide" data-retry>Try again</button>')+'</div>';
- return '<section class="page discussion"><div class="riso-discussion-eyebrow">'+esc(state.book.title)+'</div><div class="page-header"><h1>Discussion</h1>'+(available&&n?'<button class="secondary" data-add>Add a note</button>':'')+'</div>'+discussionSwitch()+content+'</section>';
+ return '<section class="page discussion"><div class="riso-discussion-eyebrow">'+esc(state.book.title)+'</div><div class="page-header"><h1>Discuss</h1>'+(available&&n?'<button class="secondary" data-add>Add a note</button>':'')+'</div>'+discussionSwitch()+content+'</section>';
 }
 function mini(b){if(b.coverUrl)return '<div class="mini-cover external-cover"><strong>'+esc(b.title)+'</strong><small>'+esc(b.author)+'</small><img src="'+esc(b.coverUrl)+'" alt="Cover of '+esc(b.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></div>';return b.cover?'<div class="mini-cover cover-photo" aria-label="Cover of '+esc(b.title)+'"></div>':'<div class="mini-cover '+(b.cls||'')+'"><strong>'+esc(b.title)+'</strong><small>'+esc(b.author)+'</small></div>'}
 function goodreadsURL(b){
