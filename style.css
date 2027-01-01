@@ -1750,14 +1750,19 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
   .page{max-width:none}
   .page.reading{
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.98fr);
-    align-items:center;gap:clamp(32px,7vw,80px);padding-top:48px;
+    align-items:center;column-gap:clamp(32px,7vw,80px);row-gap:0;padding-top:32px;
   }
-  .reading .reading-hero{min-width:0}
-  .reading .scene{height:352px;margin:32px 0 0}
+  /* Center the book's title and byline above the reading spread. */
+  .reading .reading-hero{display:contents}
+  .reading .currently,.reading .now,.reading .book-author{grid-column:1/-1;text-align:center}
+  .reading .currently{grid-row:1}
+  .reading .now{grid-row:2}
+  .reading .book-author{grid-row:3}
+  .reading .scene{grid-column:1;grid-row:4;height:352px;margin:28px 0 0}
   .reading .book-control{width:100%;max-width:330px;height:350px}
   .reading .book3d{--w:220px;--h:332px;--d:30px}
   .reading .shadow{width:200px}
-  .reading .checkout{min-width:0}
+  .reading .checkout{grid-column:2;grid-row:4;min-width:0;margin-top:28px}
   .reading .riso-notes-section{margin-top:40px;gap:12px}
   .page.discussion{max-width:620px;min-height:0}
   .discussion .notes-empty{flex:initial;padding-block:40px;min-height:0}
@@ -1766,10 +1771,5 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
   .shelves .shelf-book,.shelves .shelf-book .mini-cover{max-width:210px}
   .shelves .shelf-card,.shelves .shelf-link{max-width:210px}
   #toast{bottom:24px}
-  /* The announcement fits comfortably in a single centered rail on desktop.
-     The mobile marquee remains intact. */
-  #ribbon .ribbon-track{width:100%;animation:none;transform:none;justify-content:center;will-change:auto}
-  #ribbon .ribbon-group{width:auto;justify-content:center}
-  #ribbon .ribbon-group[aria-hidden=true],#ribbon .ribbon-copy[aria-hidden=true]{display:none}
-  #ribbon .ribbon-copy:first-child{padding:12px 24px;gap:22px;justify-content:center}
+
 }
