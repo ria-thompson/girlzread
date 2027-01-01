@@ -1709,7 +1709,7 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
 .form-actions .primary:not(:disabled):hover,.riso-notes-section .riso-add-note:hover,
 #qForm .form-actions .primary:not(:disabled):hover{background:#393137;color:white}
 #qForm .form-actions .secondary{border-radius:4px}
-.discussion .switch-label{margin:0}
+.discussion .switch-label{margin:0;text-transform:none}
 .discussion .switch-help{margin:6px 0 0;line-height:1.55;color:var(--muted)}
 .discussion-paper .discussion-switch-row{align-items:flex-start;background:white;gap:16px}
 .discussion-paper .mode-switch{align-self:flex-start}
