@@ -1602,3 +1602,174 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
 /* A shared shelf grid, with a small paper-pink status label for the active read. */
 .shelves .shelf-title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
 .shelves .shelf-current-badge{display:inline-flex;align-items:center;max-width:100%;padding:3px 5px;border-radius:3px;background:var(--riso-tag);color:var(--riso-ink);font-family:var(--font-support,var(--riso-mono));font-size:var(--riso-rail-size);font-weight:400;line-height:1.2;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+
+/* Responsive editorial layout.
+   Shared type roles: 14 label, 18 body, 22 heading, 56 display;
+   12 is the compact checkout-stamp exception. */
+:root{
+  --type-label:14px;
+  --type-body:18px;
+  --type-heading:22px;
+  --type-display:56px;
+  --type-stamp:12px;
+  --riso-small:var(--type-label);
+  --riso-medium:var(--type-body);
+  --riso-large:var(--type-display);
+  --riso-rail-size:var(--type-label);
+  --riso-tag:#ffd9ed;
+  --accent:#ee62bf;
+  --riso-ink:#171617;
+  --ink:var(--riso-ink);
+  --muted:#625c61;
+  --content-max:1120px;
+  --content-gutter:24px;
+}
+
+/* The wordmark and cursor use the same color and star geometry as the brand. */
+.site-header{
+  width:100%;max-width:620px;margin:0 auto;
+  padding:16px var(--content-gutter) 0;
+}
+.site-logo{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:0;min-height:44px;color:var(--accent);
+  font:500 var(--type-heading)/1.05 var(--font-editorial);
+  letter-spacing:-.035em;text-align:left;
+}
+.logo-word{position:relative;display:inline-block}
+.logo-star-cluster{position:absolute;width:24px;height:23px;pointer-events:none}
+.logo-star-cluster.top-cluster{top:-8px;left:-10px}
+.logo-star-cluster.bottom-cluster{bottom:-7px;right:-9px;transform:rotate(180deg)}
+.logo-star{position:absolute;width:11px;height:11px;filter:drop-shadow(0 1px 1px #90550055)}
+.logo-star::before{
+  content:"";display:block;width:100%;height:100%;background:#ffe34c;
+  clip-path:polygon(50% 0%,62% 34%,98% 36%,70% 58%,80% 95%,50% 74%,20% 95%,30% 58%,2% 36%,38% 34%);
+}
+.logo-star:nth-child(1){left:5px;top:6px;transform:rotate(-18deg)}
+.logo-star:nth-child(2){width:7px;height:7px;left:1px;top:0;transform:rotate(14deg)}
+.logo-star:nth-child(3){width:8px;height:8px;left:16px;top:1px;transform:rotate(22deg)}
+#ribbon:not(:empty),#ribbon .event-ribbon,#ribbon .ribbon-pause{
+  background:var(--riso-tag);color:var(--ink);
+}
+#ribbon .event-ribbon,#ribbon .ribbon-copy,#ribbon .ribbon-copy span,
+.bookmarks button,.bookmarks button span,.bookmarks button[aria-current=page] span{
+  font:400 var(--type-label)/1.4 var(--font-support);
+  text-transform:none;letter-spacing:0;
+}
+#ribbon .ribbon-partiful{text-decoration:underline;text-underline-offset:3px}
+.bookmarks button[aria-current=page] span{font-weight:400}
+
+/* Same typography and controls regardless of viewport width. */
+.reading .currently,.reading .book-author,
+.reading .checkout .reading-label,.riso-page-estimate,
+.reading .checkout .reading-target .riso-pace-label,
+.riso-discussion-eyebrow,.discussion .switch-help,
+.question-meta,.question-meta .note-avatar,.question-meta .note-byline,.question-count,
+.shelves .shelf-heading h2,.shelves .shelf-author,.shelves .shelf-item .date,
+.primary,.secondary,.text-btn,.discussion .primary,.discussion .secondary,
+.form-actions .primary,.form-actions .secondary,
+.riso-notes-section .riso-add-note,.riso-notes-section .riso-add-label,
+.riso-notes-section .riso-note-link.riso-note-count,
+.question .spoiler-reveal,.reveal-label,#qForm .field{
+  font:400 var(--type-label)/1.4 var(--font-support);
+  text-transform:none;letter-spacing:0;
+}
+.reading .currently{color:var(--muted);margin-bottom:8px}
+.reading .book-author{color:var(--ink);margin-top:4px}
+.reading .now,.reading .checkout .reading-value{
+  font:600 var(--type-display)/1 var(--font-editorial);
+  letter-spacing:-.06em;text-shadow:none;-webkit-text-stroke:0;
+}
+.discussion .page-header h1,.shelves .page-header h1,.dialog-heading h2{
+  font:500 var(--type-heading)/1.2 var(--font-editorial);
+  letter-spacing:-.035em;
+}
+.reading .checkout .reading-pace,.reading .checkout .riso-catchup .reading-pace,
+.riso-notes-section .riso-note-prompt,.discussion .switch-label,
+.discussion .notes-empty .empty-title,.discussion .notes-empty .empty-hint,
+.shelves .shelf-name,.question-text,#qForm .field input,#qForm .field textarea,
+#qForm .spoiler-check,#qForm .note-visibility,#dialog p.muted{
+  font:400 var(--type-body)/1.4 var(--font-editorial);
+  letter-spacing:0;color:var(--ink);
+}
+.reading .checkout .reading-pace strong{font:600 var(--type-body)/1.4 var(--font-editorial)}
+.reading .checkout .reading-target{background:var(--riso-tag);padding:24px;rotate:0;border:0}
+.reading .checkout .ruler{height:12px;background:white;border:1px solid #d8d5d2;border-radius:0}
+.reading .checkout .ruler-fill{background:var(--ink);border-radius:0}
+.reading .checkout .ruler-fill::after,.reading .checkout .ruler::after{display:none}
+.riso-notes-section .riso-note-link.riso-note-count{color:var(--ink)}
+.riso-notes-section .riso-note-link-label{text-decoration:underline;text-underline-offset:4px}
+.primary,.discussion .primary,.form-actions .primary,
+.riso-notes-section .riso-add-note,#qForm .form-actions .primary{
+  min-height:44px;padding:12px 15px;border:1px solid var(--ink);border-radius:4px;
+  color:white;background:var(--ink);box-shadow:var(--paper-lift);
+}
+.riso-notes-section .riso-add-note{flex:none;align-self:center}
+.primary:not(:disabled):hover,.discussion .primary:not(:disabled):hover,
+.form-actions .primary:not(:disabled):hover,.riso-notes-section .riso-add-note:hover,
+#qForm .form-actions .primary:not(:disabled):hover{background:#393137;color:white}
+#qForm .form-actions .secondary{border-radius:4px}
+.discussion .switch-label{margin:0}
+.discussion .switch-help{margin:6px 0 0;line-height:1.55;color:var(--muted)}
+.discussion-paper .discussion-switch-row{align-items:flex-start;background:white;gap:16px}
+.discussion-paper .mode-switch{align-self:flex-start}
+.discussion .notes-empty-invitation{gap:16px}
+.discussion .notes-empty-invitation .empty-copy{gap:4px}
+.discussion .notes-empty-invitation .empty-postit{margin-bottom:0}
+.discussion .notes-empty-invitation .empty-copy p{color:var(--ink);margin:0}
+.shelves .shelf-current-badge{
+  font:400 var(--type-stamp)/1.35 var(--font-support);color:#b32c80;
+  background:white;border:1px dashed #d94f9e;border-radius:1px;
+  padding:3px 5px;letter-spacing:0;text-transform:none;
+  box-shadow:none;transform:rotate(-1.5deg);
+}
+@media(hover:none),(pointer:coarse){
+  .riso-notes-section .riso-note-arrow{display:block;opacity:1;transform:none}
+}
+@media(max-width:350px){
+  :root{--content-gutter:16px}
+  .paper{padding-inline:var(--content-gutter)}
+  .reading .checkout .reading-target{padding:20px}
+  .riso-notes-section .riso-add-note{padding:10px 8px}
+}
+@media(min-width:620px) and (max-width:759px){
+  :root{--content-gutter:40px}
+}
+@media(min-width:760px){
+  :root{--content-gutter:clamp(32px,5.5vw,64px)}
+  .site-header,.paper{max-width:var(--content-max);padding-inline:var(--content-gutter)}
+  .site-header{height:83px;padding-top:0;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .site-header .bookmarks{
+    position:static;transform:none;left:auto;bottom:auto;display:flex;align-items:center;
+    width:auto;max-width:none;gap:30px;padding:0;background:none;
+  }
+  .site-header .bookmarks::before,.site-header .bookmarks::after{display:none}
+  .site-header .bookmarks button{display:flex;flex-direction:row;align-items:center;gap:7px;min-height:44px;padding:0}
+  .site-header .bookmarks button .nav-icon{width:17px;height:17px}
+  .paper{min-height:0;padding-bottom:56px}
+  .page{max-width:none}
+  .page.reading{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.98fr);
+    align-items:center;gap:clamp(32px,7vw,80px);padding-top:48px;
+  }
+  .reading .reading-hero{min-width:0}
+  .reading .scene{height:352px;margin:32px 0 0}
+  .reading .book-control{width:100%;max-width:330px;height:350px}
+  .reading .book3d{--w:220px;--h:332px;--d:30px}
+  .reading .shadow{width:200px}
+  .reading .checkout{min-width:0}
+  .reading .riso-notes-section{margin-top:40px;gap:12px}
+  .page.discussion{max-width:620px;min-height:0}
+  .discussion .notes-empty{flex:initial;padding-block:40px;min-height:0}
+  .page:not(.reading){padding-top:32px}
+  .shelves .shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+  .shelves .shelf-book,.shelves .shelf-book .mini-cover{max-width:210px}
+  .shelves .shelf-card,.shelves .shelf-link{max-width:210px}
+  #toast{bottom:24px}
+  /* The announcement fits comfortably in a single centered rail on desktop.
+     The mobile marquee remains intact. */
+  #ribbon .ribbon-track{width:100%;animation:none;transform:none;justify-content:center;will-change:auto}
+  #ribbon .ribbon-group{width:auto;justify-content:center}
+  #ribbon .ribbon-group[aria-hidden=true],#ribbon .ribbon-copy[aria-hidden=true]{display:none}
+  #ribbon .ribbon-copy:first-child{padding:12px 24px;gap:22px;justify-content:center}
+}
