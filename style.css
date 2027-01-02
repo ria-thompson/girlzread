@@ -1600,17 +1600,18 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
 }
 
 /* A shared shelf grid, with a small paper-pink status label for the active read. */
-.shelves .shelf-title-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
+.shelves .shelf-title-row{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;max-width:100%}
 .shelves .shelf-current-badge{display:inline-flex;align-items:center;max-width:100%;padding:3px 5px;border-radius:3px;background:var(--riso-tag);color:var(--riso-ink);font-family:var(--font-support,var(--riso-mono));font-size:var(--riso-rail-size);font-weight:400;line-height:1.2;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
 
 /* Responsive editorial layout.
-   Shared type roles: 14 label, 18 body, 22 heading, 56 display;
+   Shared type roles: 14 label, 18 body, 22 heading, 56 display, 36 reading progress;
    12 is the compact checkout-stamp exception. */
 :root{
   --type-label:14px;
   --type-body:18px;
   --type-heading:22px;
   --type-display:56px;
+  --type-progress:36px;
   --type-stamp:12px;
   --riso-small:var(--type-label);
   --riso-medium:var(--type-body);
@@ -1674,12 +1675,18 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
   font:400 var(--type-label)/1.4 var(--font-support);
   text-transform:none;letter-spacing:0;
 }
-.reading .currently{color:var(--muted);margin-bottom:8px}
+.reading .currently{color:var(--ink);margin-bottom:8px}
 .reading .book-author{color:var(--ink);margin-top:4px}
-.reading .now,.reading .checkout .reading-value{
+.reading .now{
   font:600 var(--type-display)/1 var(--font-editorial);
-  letter-spacing:-.06em;text-shadow:none;-webkit-text-stroke:0;
+  letter-spacing:-.06em;color:var(--ink);text-shadow:none;-webkit-text-stroke:0;
 }
+.reading .checkout .reading-value{
+  font:500 var(--type-progress)/1 var(--font-editorial);
+  letter-spacing:-.045em;color:var(--ink);text-shadow:none;-webkit-text-stroke:0;
+}
+.reading .checkout .reading-label,.reading .checkout .riso-page-estimate,
+.reading .checkout .riso-pace-label,.shelves .shelf-author{color:var(--ink)}
 .discussion .page-header h1,.shelves .page-header h1,.dialog-heading h2{
   font:500 var(--type-heading)/1.2 var(--font-editorial);
   letter-spacing:-.035em;
@@ -1692,7 +1699,10 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
   font:400 var(--type-body)/1.4 var(--font-editorial);
   letter-spacing:0;color:var(--ink);
 }
-.reading .checkout .reading-pace strong{font:600 var(--type-body)/1.4 var(--font-editorial)}
+.reading .checkout .reading-pace strong{
+  font:600 var(--type-body)/1.4 var(--font-editorial);color:var(--ink);background:none;padding:0;
+  text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px;
+}
 .reading .checkout .reading-target{background:var(--riso-tag);padding:24px;rotate:0;border:0}
 .reading .checkout .ruler{height:12px;background:white;border:1px solid #d8d5d2;border-radius:0}
 .reading .checkout .ruler-fill{background:var(--ink);border-radius:0}
@@ -1710,15 +1720,15 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
 #qForm .form-actions .primary:not(:disabled):hover{background:#393137;color:white}
 #qForm .form-actions .secondary{border-radius:4px}
 .discussion .switch-label{margin:0;text-transform:none}
-.discussion .switch-help{margin:6px 0 0;line-height:1.55;color:var(--muted)}
+.discussion .switch-help{margin:4px 0 0;line-height:1.4;color:var(--ink)}
 .discussion-paper .discussion-switch-row{align-items:flex-start;background:white;gap:12px}
 .discussion-paper .discussion-switch-row>div{flex:1;min-width:0}
 .discussion .switch-help{max-width:none;width:100%}
 .discussion-paper .mode-switch{align-self:flex-start;flex-shrink:0}
 .discussion .notes-empty-invitation{gap:16px}
-.discussion .notes-empty-invitation .empty-copy{gap:4px}
+.discussion .notes-empty-invitation .empty-copy{gap:0}
 .discussion .notes-empty-invitation .empty-postit{margin-bottom:0}
-.discussion .notes-empty-invitation .empty-copy p{color:var(--ink);margin:0}
+.discussion .notes-empty-invitation .empty-copy p{color:var(--ink);margin:0;line-height:1.23}
 .shelves .shelf-current-badge{
   font:400 var(--type-stamp)/1.35 var(--font-support);color:#b32c80;
   background:white;border:1px dashed #d94f9e;border-radius:1px;
@@ -1765,7 +1775,6 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
   .reading .book3d{--w:220px;--h:332px;--d:30px}
   .reading .shadow{width:200px}
   .reading .checkout{grid-column:2;grid-row:2;min-width:0;margin:0}
-  .reading .checkout .reading-value{font-weight:500}
   /* Secondary pages share a small left-aligned heading and content edge. */
   .page.discussion,.page.shelves{width:100%;max-width:760px;min-height:0;margin-inline:auto;padding-top:45px}
   .page.discussion .page-header,.page.shelves .page-header{margin-bottom:28px;text-align:left}
