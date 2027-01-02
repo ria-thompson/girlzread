@@ -1711,8 +1711,10 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
 #qForm .form-actions .secondary{border-radius:4px}
 .discussion .switch-label{margin:0;text-transform:none}
 .discussion .switch-help{margin:6px 0 0;line-height:1.55;color:var(--muted)}
-.discussion-paper .discussion-switch-row{align-items:flex-start;background:white;gap:16px}
-.discussion-paper .mode-switch{align-self:flex-start}
+.discussion-paper .discussion-switch-row{align-items:flex-start;background:white;gap:12px}
+.discussion-paper .discussion-switch-row>div{flex:1;min-width:0}
+.discussion .switch-help{max-width:none;width:100%}
+.discussion-paper .mode-switch{align-self:flex-start;flex-shrink:0}
 .discussion .notes-empty-invitation{gap:16px}
 .discussion .notes-empty-invitation .empty-copy{gap:4px}
 .discussion .notes-empty-invitation .empty-postit{margin-bottom:0}
@@ -1750,24 +1752,26 @@ dialog{max-width:432px;width:calc(100% - 32px);padding:24px}
   .page{max-width:none}
   .page.reading{
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.98fr);
-    align-items:center;column-gap:clamp(32px,7vw,80px);row-gap:0;padding-top:32px;
+    align-items:center;column-gap:clamp(32px,7vw,80px);row-gap:24px;padding-top:20px;
   }
-  /* Center the book's title and byline above the reading spread. */
+  /* Center the complete book lockup over the reading spread. */
   .reading .reading-hero{display:contents}
-  .reading .currently,.reading .now,.reading .book-author{grid-column:1/-1;text-align:center}
-  .reading .currently{grid-row:1}
-  .reading .now{grid-row:2}
-  .reading .book-author{grid-row:3}
-  .reading .scene{grid-column:1;grid-row:4;height:352px;margin:28px 0 0}
+  .reading .reading-masthead{grid-column:1/-1;grid-row:1;width:100%;text-align:center}
+  .reading .reading-masthead .currently{margin-bottom:5px;text-align:center}
+  .reading .reading-masthead .now{width:100%;max-width:none;text-align:center;overflow-wrap:anywhere}
+  .reading .reading-masthead .book-author{margin-top:5px;text-align:center}
+  .reading .scene{grid-column:1;grid-row:2;height:352px;margin:0}
   .reading .book-control{width:100%;max-width:330px;height:350px}
   .reading .book3d{--w:220px;--h:332px;--d:30px}
   .reading .shadow{width:200px}
-  .reading .checkout{grid-column:2;grid-row:4;min-width:0;margin-top:28px}
-  .reading .riso-notes-section{margin-top:40px;gap:12px}
-  .page.discussion{max-width:620px;min-height:0}
+  .reading .checkout{grid-column:2;grid-row:2;min-width:0;margin:0}
+  .reading .checkout .reading-value{font-weight:500}
+  /* Secondary pages share a small left-aligned heading and content edge. */
+  .page.discussion,.page.shelves{width:100%;max-width:760px;min-height:0;margin-inline:auto;padding-top:45px}
+  .page.discussion .page-header,.page.shelves .page-header{margin-bottom:28px;text-align:left}
   .discussion .notes-empty{flex:initial;padding-block:40px;min-height:0}
-  .page:not(.reading){padding-top:32px}
-  .shelves .shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+  .shelves .shelf-section:first-of-type{border-top:0;padding-top:0}
+  .shelves .shelf-grid{grid-template-columns:repeat(3,minmax(0,210px));gap:32px}
   .shelves .shelf-book,.shelves .shelf-book .mini-cover{max-width:210px}
   .shelves .shelf-card,.shelves .shelf-link{max-width:210px}
   #toast{bottom:24px}
