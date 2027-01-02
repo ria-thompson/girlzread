@@ -64,9 +64,7 @@ function reading(){
  const b=state.book,m=metrics(),pct=m.progress;
  const catchup=m.days>0?'<div class="riso-catchup"><p class="riso-pace-label">Haven’t started yet?</p><p class="reading-pace">Read <strong>'+m.dailyPages+' pages a day</strong> to finish before we meet.</p></div>':m.days===0?'<p class="reading-pace">Book club is today. Finish what you can.</p>':'';
  const approxPage=Math.max(1,Math.min(b.pages,Math.round(pct*b.pages/100)));
- const noteSummary=notesStatus==='ready'?state.questions.length+' '+(state.questions.length===1?'discussion note':'discussion notes'):notesStatus==='loading'?'Loading notes…':'Discussion notes unavailable';
- const notesLink='<div class="riso-notes-section"><div class="riso-note-copy"><span class="riso-note-prompt">Have a thought or question?</span><button class="riso-note-link riso-note-count" type="button" data-tab="discuss"><span class="riso-note-link-label">'+noteSummary+'</span><svg class="riso-note-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></button></div><button class="riso-add-note" type="button" data-add aria-label="Add a discussion note"><span class="riso-add-label">Add a note</span></button></div>';
- return '<section class="page reading"><div class="reading-hero"><div class="currently">Currently reading:</div><h1 class="now">'+esc(b.title)+'</h1><p class="book-author">'+esc(b.author)+'</p><div class="scene"><span class="shadow" aria-hidden="true"></span><div class="book-control" id="dragBook" tabindex="0" role="slider" aria-label="Rotate book; drag horizontally or use left and right arrow keys" aria-valuemin="0" aria-valuemax="359" aria-valuenow="338" aria-orientation="horizontal">'+book3d(b)+'</div></div></div><section class="checkout" aria-label="Reading progress and suggested pace"><div class="riso-tag-shadow"><div class="reading-target"><h2 class="reading-label">Where you should be</h2><div class="riso-tag-value"><p class="reading-value">'+pct+'%</p><span class="riso-page-estimate">≈ p. '+approxPage+' / '+b.pages+'</span></div><div class="ruler" role="progressbar" aria-label="Suggested reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-valuetext="'+pct+' percent through the book"><div class="ruler-fill" style="width:'+pct+'%"></div></div>'+catchup+'</div></div>'+notesLink+'</section></section>';
+ return '<section class="page reading"><div class="reading-hero"><div class="reading-masthead"><div class="currently">Currently reading:</div><h1 class="now">'+esc(b.title)+'</h1><p class="book-author">'+esc(b.author)+'</p></div><div class="scene"><span class="shadow" aria-hidden="true"></span><div class="book-control" id="dragBook" tabindex="0" role="slider" aria-label="Rotate book; drag horizontally or use left and right arrow keys" aria-valuemin="0" aria-valuemax="359" aria-valuenow="338" aria-orientation="horizontal">'+book3d(b)+'</div></div></div><section class="checkout" aria-label="Reading progress and suggested pace"><div class="riso-tag-shadow"><div class="reading-target"><h2 class="reading-label">Where you should be</h2><div class="riso-tag-value"><p class="reading-value">'+pct+'%</p><span class="riso-page-estimate">≈ p. '+approxPage+' / '+b.pages+'</span></div><div class="ruler" role="progressbar" aria-label="Suggested reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-valuetext="'+pct+' percent through the book"><div class="ruler-fill" style="width:'+pct+'%"></div></div>'+catchup+'</div></div></section></section>';
 }
 function isOwnNote(q){return q.owned===true}
 function noteContext(q,hideLocation=false){
@@ -91,7 +89,7 @@ function discuss(){
  const n=state.questions.length;
  const available=notesStatus==='ready';
  const content=available?(n?'<div class="question-list">'+state.questions.map(question).join('')+'</div>':emptyNotes()):'<div class="notes-empty"><p class="empty-title">'+(notesStatus==='loading'?'Loading discussion notes…':'Couldn’t load notes.')+'</p>'+(notesStatus==='loading'?'':'<button class="primary wide" data-retry>Try again</button>')+'</div>';
- return '<section class="page discussion"><div class="riso-discussion-eyebrow">'+esc(state.book.title)+'</div><div class="page-header"><h1>Discuss</h1>'+(available&&n?'<button class="secondary" data-add>Add a note</button>':'')+'</div>'+discussionSwitch()+content+'</section>';
+ return '<section class="page discussion"><div class="page-header"><h1>Discuss</h1>'+(available&&n?'<button class="secondary" data-add>Add a note</button>':'')+'</div>'+discussionSwitch()+content+'</section>';
 }
 function mini(b){if(b.coverUrl)return '<div class="mini-cover external-cover"><strong>'+esc(b.title)+'</strong><small>'+esc(b.author)+'</small><img src="'+esc(b.coverUrl)+'" alt="Cover of '+esc(b.title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></div>';return b.cover?'<div class="mini-cover cover-photo" aria-label="Cover of '+esc(b.title)+'"></div>':'<div class="mini-cover '+(b.cls||'')+'"><strong>'+esc(b.title)+'</strong><small>'+esc(b.author)+'</small></div>'}
 function goodreadsURL(b){
@@ -108,7 +106,7 @@ function animatePageEntry(){
  const page=$('#main .page');
  if(!page||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const items=page.classList.contains('reading')
-  ?page.querySelectorAll('.currently,.now,.book-author,.scene,.reading-target,.riso-notes-section')
+  ?page.querySelectorAll('.currently,.now,.book-author,.scene,.reading-target')
   :page.children;
  [...items].forEach((item,index)=>{
   item.classList.add('soft-entry');
